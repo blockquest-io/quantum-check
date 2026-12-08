@@ -1,0 +1,16 @@
+[Unit]
+Description=BlockQuest quantum exposure checker
+After=network-online.target
+[Service]
+ExecStart=/usr/bin/python3 /usr/local/bin/bq-quantum.py
+DynamicUser=yes
+StateDirectory=bq-quantum
+Environment=BQ_DATA=/var/lib/bq-quantum
+Restart=always
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+StandardOutput=null
+[Install]
+WantedBy=multi-user.target
